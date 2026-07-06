@@ -16,8 +16,15 @@
 @endif
 
 <div class="card shadow-sm">
+    <div class="card-body border-bottom">
+        <div class="row justify-content-end">
+            <div class="col-12 col-md-4 col-lg-3">
+                <input type="text" id="searchPasien" class="form-control form-control-sm" placeholder="Cari pasien...">
+            </div>
+        </div>
+    </div>
     <div class="card-body p-0">
-        <table class="table table-hover mb-0">
+        <table class="table table-hover mb-0" id="pasienTable">
             <thead class="table-light">
                 <tr>
                     <th>No. RM</th>
@@ -44,6 +51,7 @@
                         @endif
                     </td>
                     <td>{{ $p->no_hp ?? '-' }}</td>
+
                     <td class="text-end">
                         <a href="{{ route('pasien.edit', $p) }}" class="btn btn-warning btn-sm">Edit</a>
                         <form action="{{ route('pasien.destroy', $p) }}" method="POST" class="d-inline"
@@ -67,4 +75,31 @@
 <div class="mt-3">
     {{ $pasien->links() }}
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const input = document.getElementById('searchPasien');
+    const table = document.getElementById('pasienTable');
+    if (!input || !table) return;
+
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+
+    input.addEventListener('input', function () {
+        const keyword = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            const isMatch = text.includes(keyword);
+            row.style.display = isMatch ? '' : 'none';
+            if (isMatch) visibleCount++;
+        });
+
+        const emptyRow = table.querySelector('tbody tr td[colspan]');
+        if (emptyRow) {
+            emptyRow.parentElement.style.display = visibleCount === 0 ? '' : 'none';
+        }
+    });
+});
+</script>
 @endsection

@@ -167,3 +167,4 @@ routes/
 ---
 
 *Selamat mengerjakan! — Tim PT Elimspro Tekno Medika*
+# miniklinik

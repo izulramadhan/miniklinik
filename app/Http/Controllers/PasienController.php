@@ -47,8 +47,7 @@ class PasienController extends Controller
     public function update(Request $request, Pasien $pasien)
     {
         $data = $request->validate([
-            // BUG SENGAJA: tidak mengecualikan id saat update — seharusnya 'unique:pasien,no_rm,'.$pasien->id
-            // 'no_rm'         => 'required|unique:pasien,no_rm',
+            // BUG SENGAJA: tidak mengecualikan id saat update — seharusnya 'unique:pasien,no_rm,'
             'no_rm'         => 'required|unique:pasien,no_rm,'.$pasien->id,
             'nama'          => 'required',
             'tgl_lahir'     => 'nullable|date',
